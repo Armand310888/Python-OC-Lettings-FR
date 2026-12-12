@@ -10,7 +10,14 @@ from .models import Letting
 # bibendum id arcu. Vestibulum ante ipsum primis in faucibus orci luctus
 # et ultrices posuere cubilia curae; Cras eget scelerisque
 def index(request):
-    """List all lettings."""
+    """List all available lettings.
+
+    Args:
+        request (HttpRequest): Incoming HTTP request.
+
+    Returns:
+        HttpResponse: The list of lettings or an empty list message.
+    """
     lettings_list = Letting.objects.all()
     context = {'lettings_list': lettings_list}
     return render(request, 'lettings/index.html', context)
@@ -29,7 +36,18 @@ def index(request):
 # auctor elementum. Donec quis nisi ligula. Integer vehicula tincidunt
 # enim, ac lacinia augue pulvinar sit amet.
 def letting(request, letting_id):
-    """Display the address of the requested letting."""
+    """Display a letting and its address.
+
+    Args:
+        request (HttpRequest): Incoming HTTP request.
+        letting_id (int): Primary key of the requested letting.
+
+    Returns:
+        HttpResponse: The letting title and full address.
+
+    Raises:
+        Letting.DoesNotExist: No letting has this ID.
+    """
     letting = Letting.objects.get(id=letting_id)
     context = {
         'title': letting.title,

@@ -1,3 +1,5 @@
+"""Configure Django, SQLite, templates and static files for the site."""
+
 import os
 from pathlib import Path
 

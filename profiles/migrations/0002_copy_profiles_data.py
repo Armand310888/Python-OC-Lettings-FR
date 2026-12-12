@@ -4,7 +4,15 @@ from django.db import migrations
 
 
 def copy_profiles_data(apps, schema_editor):
-    """Preserve each profile's primary key, user link and favorite city."""
+    """Copy profiles while retaining their IDs and existing user links.
+
+    Args:
+        apps: Registry of historical models at this migration step.
+        schema_editor: Django schema editor for the active database.
+
+    Returns:
+        None: Rows are inserted into the new tables on that database.
+    """
     database = schema_editor.connection.alias
     OldProfile = apps.get_model('oc_lettings_site', 'Profile')
     NewProfile = apps.get_model('profiles', 'Profile')

@@ -4,7 +4,15 @@ from django.db import migrations
 
 
 def copy_lettings_data(apps, schema_editor):
-    """Preserve primary keys and address links by copying addresses first."""
+    """Copy addresses before lettings to preserve their foreign keys.
+
+    Args:
+        apps: Registry of historical models at this migration step.
+        schema_editor: Django schema editor for the active database.
+
+    Returns:
+        None: Rows are inserted into the new tables on that database.
+    """
     database = schema_editor.connection.alias
 
     OldAddress = apps.get_model('oc_lettings_site', 'Address')

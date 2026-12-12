@@ -1,3 +1,5 @@
+"""Render the Orange County Lettings home page."""
+
 from django.shortcuts import render
 
 
@@ -10,4 +12,12 @@ from django.shortcuts import render
 # elementum urna nisi, pellentesque iaculis enim cursus in. Praesent
 # volutpat porttitor magna, non finibus neque cursus id.
 def index(request):
+    """Render the home page.
+
+    Args:
+        request (HttpRequest): Incoming HTTP request.
+
+    Returns:
+        HttpResponse: The home page with links to lettings and profiles.
+    """
     return render(request, 'index.html')

@@ -9,7 +9,14 @@ from .models import Profile
 # sed consequat libero pulvinar eget. Fusc faucibus, urna quis auctor
 # pharetra, massa dolor cursus neque, quis dictum lacus d
 def index(request):
-    """List all profiles."""
+    """List all user profiles.
+
+    Args:
+        request (HttpRequest): Incoming HTTP request.
+
+    Returns:
+        HttpResponse: The list of profiles or an empty list message.
+    """
     profiles_list = Profile.objects.all()
     context = {'profiles_list': profiles_list}
     return render(request, 'profiles/index.html', context)
@@ -21,7 +28,18 @@ def index(request):
 # Nam aliquam dignissim congue. Pellentesque habitant morbi tristique
 # senectus et netus et males
 def profile(request, username):
-    """Display the profile of the requested user."""
+    """Display the profile linked to a username.
+
+    Args:
+        request (HttpRequest): Incoming HTTP request.
+        username (str): Username captured from the URL.
+
+    Returns:
+        HttpResponse: The user details and favorite city.
+
+    Raises:
+        Profile.DoesNotExist: No profile matches this username.
+    """
     profile = Profile.objects.get(user__username=username)
     context = {'profile': profile}
     return render(request, 'profiles/profile.html', context)
