@@ -19,6 +19,12 @@ if not SECRET_KEY:
     raise ImproperlyConfigured('Set SECRET_KEY in the environment or .env file.')
 
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
+
+# Local containers can run over HTTP even with DEBUG disabled.
+USE_HTTPS = os.getenv('USE_HTTPS', 'False').lower() == 'true'
+SESSION_COOKIE_SECURE = USE_HTTPS
+CSRF_COOKIE_SECURE = USE_HTTPS
+
 ALLOWED_HOSTS = [
     host.strip() for host in os.getenv('ALLOWED_HOSTS', '').split(',') if host.strip()
 ]
@@ -104,7 +110,10 @@ WSGI_APPLICATION = 'oc_lettings_site.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'oc-lettings-site.sqlite3'),
+        'NAME': os.getenv(
+            'SQLITE_PATH',
+            BASE_DIR / 'oc-lettings-site.sqlite3',
+        ),
     }
 }
 
