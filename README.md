@@ -39,10 +39,35 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 - `pip install --requirement requirements.txt`
 - Copy `.env.example` to `.env` next to `manage.py` on first setup. Keep existing local values.
 - Generate a unique key with `python -c "import secrets; print(secrets.token_urlsafe(64))"` and paste it into `SECRET_KEY` in `.env`. Never commit this file.
-- For optional monitoring, set `SENTRY_DSN` to the Django project DSN and `SENTRY_ENVIRONMENT=development`. Leave the DSN empty to run offline.
+- For optional monitoring, see [Sentry monitoring](#sentry-monitoring). Leave `SENTRY_DSN` empty to run offline.
 - `python manage.py runserver`
 - Aller sur `http://localhost:8000` dans un navigateur.
 - Confirmer que le site fonctionne et qu'il est possible de naviguer (vous devriez voir plusieurs profils et locations).
+
+#### Sentry monitoring
+
+The Sentry SDK is installed with the project dependencies.
+
+##### Configuration
+
+- Create an account on https://sentry.io and a Django project.
+- Set `SENTRY_DSN` to your project DSN in `.env`.
+- Set `SENTRY_ENVIRONMENT=development`.
+
+##### Access control
+
+- Restrict organization membership to authorized users.
+- Assign the project to a dedicated team.
+- Verify team membership and permissions.
+- Disable **Allow Shared Issues** under **Settings > Security & Privacy**.
+
+##### Verification
+
+- Start or restart the Django server.
+- Open `/lettings/` and `/profiles/` and check Sentry Logs for INFO messages.
+- Open `/lettings/9999/` with a nonexistent ID and check Sentry Logs for a WARNING.
+- With `DEBUG=True` locally, open `/sentry-debug/` and check Sentry Issues
+  for a `ZeroDivisionError`.
 
 #### Linting
 
