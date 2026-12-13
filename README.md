@@ -37,6 +37,9 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
 - `pip install --requirement requirements.txt`
+- Copy `.env.example` to `.env` next to `manage.py` on first setup. Keep existing local values.
+- Generate a unique key with `python -c "import secrets; print(secrets.token_urlsafe(64))"` and paste it into `SECRET_KEY` in `.env`. Never commit this file.
+- For optional monitoring, set `SENTRY_DSN` to the Django project DSN and `SENTRY_ENVIRONMENT=development`. Leave the DSN empty to run offline.
 - `python manage.py runserver`
 - Aller sur `http://localhost:8000` dans un navigateur.
 - Confirmer que le site fonctionne et qu'il est possible de naviguer (vous devriez voir plusieurs profils et locations).
@@ -51,7 +54,7 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
-- `pytest`
+- `SENTRY_DSN="" pytest` (disable Sentry during tests)
 
 #### Base de données
 

@@ -1,8 +1,12 @@
 """List and detail views for profiles."""
 
+import logging
+
 from django.shortcuts import render
 
 from .models import Profile
+
+logger = logging.getLogger(__name__)
 
 
 # Sed placerat quam in pulvinar commodo. Nullam laoreet consectetur ex,
@@ -19,7 +23,9 @@ def index(request):
     """
     profiles_list = Profile.objects.all()
     context = {'profiles_list': profiles_list}
-    return render(request, 'profiles/index.html', context)
+    response = render(request, 'profiles/index.html', context)
+    logger.info('Rendered profiles list with %d entries', len(profiles_list))
+    return response
 
 
 # Aliquam sed metus eget nisi tincidunt ornare accumsan eget lac laoreet

@@ -1,8 +1,12 @@
 """List and detail views for lettings."""
 
+import logging
+
 from django.shortcuts import render
 
 from .models import Letting
+
+logger = logging.getLogger(__name__)
 
 
 # Aenean leo magna, vestibulum et tincidunt fermentum, consectetur quis
@@ -20,7 +24,9 @@ def index(request):
     """
     lettings_list = Letting.objects.all()
     context = {'lettings_list': lettings_list}
-    return render(request, 'lettings/index.html', context)
+    response = render(request, 'lettings/index.html', context)
+    logger.info('Rendered lettings list with %d entries', len(lettings_list))
+    return response
 
 
 # Cras ultricies dignissim purus, vitae hendrerit ex varius non. In
