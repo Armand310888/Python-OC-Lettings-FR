@@ -8,5 +8,5 @@ app_name = 'lettings'
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('<int:letting_id>/', views.letting, name='letting'),
+    path('<int:letting_id>/', views.letting_detail, name='letting'),
 ]

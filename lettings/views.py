@@ -41,7 +41,7 @@ def index(request):
 # libero, eget bibendum lorem. Sed non dolor risus. Mauris condimentum
 # auctor elementum. Donec quis nisi ligula. Integer vehicula tincidunt
 # enim, ac lacinia augue pulvinar sit amet.
-def letting(request, letting_id):
+def letting_detail(request, letting_id):
     """Display a letting and its address.
 
     Args:

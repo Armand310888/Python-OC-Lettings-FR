@@ -33,7 +33,7 @@ def index(request):
 # tincidunt, dolor id facilisis fringilla, eros leo tristique lacus, it.
 # Nam aliquam dignissim congue. Pellentesque habitant morbi tristique
 # senectus et netus et males
-def profile(request, username):
+def profile_detail(request, username):
     """Display the profile linked to a username.
 
     Args:

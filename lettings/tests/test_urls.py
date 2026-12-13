@@ -20,5 +20,5 @@ def test_letting_detail_url():
     match = resolve(url)
 
     assert url == '/lettings/42/'
-    assert match.func == views.letting
+    assert match.func == views.letting_detail
     assert match.kwargs == {'letting_id': 42}

@@ -15,8 +15,10 @@ urlpatterns = [
 
 
 if settings.DEBUG:
-    def trigger_error(request):
+    def trigger_sentry_error(request):
         """Trigger an intentional exception to verify Sentry integration."""
         raise ZeroDivisionError("Sentry integration test")
 
-    urlpatterns.append(path('sentry-debug/', trigger_error, name='sentry_debug'))
+    urlpatterns.append(
+        path('sentry-debug/', trigger_sentry_error, name='sentry_debug')
+    )

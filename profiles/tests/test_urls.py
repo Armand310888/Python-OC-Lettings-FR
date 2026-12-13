@@ -20,5 +20,5 @@ def test_profile_detail_url():
     match = resolve(url)
 
     assert url == '/profiles/alex/'
-    assert match.func == views.profile
+    assert match.func == views.profile_detail
     assert match.kwargs == {'username': 'alex'}
