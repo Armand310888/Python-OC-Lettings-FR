@@ -1,0 +1,37 @@
+# Keep local environment files and secrets out of the build context.
+**/.env
+**/.env.*
+
+# Include only the project's root SQLite demo database, without transaction files.
+**/*.sqlite3
+**/*.sqlite3-*
+!oc-lettings-site.sqlite3
+
+# Install dependencies from requirements.txt inside the image.
+.venv/
+venv/
+
+# Python regenerates bytecode for the target environment.
+**/__pycache__/
+**/*.pyc
+
+# Run tests and linting in CI before building the runtime image.
+**/tests/
+setup.cfg
+.pytest_cache/
+.coveragerc
+.coverage
+htmlcov/
+
+# Rebuild collected assets from static/ and Django apps with collectstatic.
+staticfiles/
+
+# Git history and automation files are not needed at runtime.
+.git/
+.gitignore
+.github/
+
+# Keep development instructions and project documents outside the image.
+.project-context/
+AGENTS.md
+README.md
