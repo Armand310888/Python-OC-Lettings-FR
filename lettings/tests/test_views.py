@@ -48,3 +48,15 @@ def test_letting_detail(client, letting):
     assert response.context['address'] == letting.address
     assertContains(response, letting.title)
     assertContains(response, '42 Main Street')
+
+
+@pytest.mark.django_db
+def test_missing_letting_returns_404(client, settings):
+    """Show the custom 404 page for a missing letting."""
+    settings.DEBUG = False
+    url = reverse('lettings:letting', kwargs={'letting_id': 9999})
+
+    response = client.get(url)
+
+    assert response.status_code == 404
+    assertTemplateUsed(response, '404.html')

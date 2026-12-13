@@ -2,7 +2,7 @@
 
 import logging
 
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from .models import Letting
 
@@ -52,9 +52,9 @@ def letting(request, letting_id):
         HttpResponse: The letting title and full address.
 
     Raises:
-        Letting.DoesNotExist: No letting has this ID.
+        Http404: No letting has this ID.
     """
-    letting = Letting.objects.get(id=letting_id)
+    letting = get_object_or_404(Letting, id=letting_id)
     context = {
         'title': letting.title,
         'address': letting.address,

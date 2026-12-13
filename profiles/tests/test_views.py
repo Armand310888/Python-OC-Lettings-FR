@@ -47,3 +47,15 @@ def test_profile_detail(client, profile):
     assert response.context['profile'] == profile
     assertContains(response, profile.user.email)
     assertContains(response, profile.favorite_city)
+
+
+@pytest.mark.django_db
+def test_missing_profile_returns_404(client, settings):
+    """Show the custom 404 page for a missing profile."""
+    settings.DEBUG = False
+    url = reverse('profiles:profile', kwargs={'username': 'missing-user'})
+
+    response = client.get(url)
+
+    assert response.status_code == 404
+    assertTemplateUsed(response, '404.html')

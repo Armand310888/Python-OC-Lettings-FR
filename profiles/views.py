@@ -2,7 +2,7 @@
 
 import logging
 
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from .models import Profile
 
@@ -44,8 +44,8 @@ def profile(request, username):
         HttpResponse: The user details and favorite city.
 
     Raises:
-        Profile.DoesNotExist: No profile matches this username.
+        Http404: No profile matches this username.
     """
-    profile = Profile.objects.get(user__username=username)
+    profile = get_object_or_404(Profile, user__username=username)
     context = {'profile': profile}
     return render(request, 'profiles/profile.html', context)
