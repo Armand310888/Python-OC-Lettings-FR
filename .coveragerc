@@ -1,0 +1,18 @@
+[run]
+source =
+    oc_lettings_site
+    lettings
+    profiles
+omit =
+    */tests/*
+    */tests.py
+    */conftest.py
+    */settings.py
+    */asgi.py
+    */wsgi.py
+    */apps.py
+
+[report]
+show_missing = True
+precision = 2
+fail_under = 80.01

@@ -12,3 +12,8 @@ venv
 # Local project documentation and AI context
 /.project-context/
 /AGENTS.md
+
+# Test and coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
