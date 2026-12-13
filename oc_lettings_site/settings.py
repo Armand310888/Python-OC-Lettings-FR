@@ -1,11 +1,29 @@
 """Configure Django, SQLite, templates and static files for the site."""
 
+import logging
 import os
 from pathlib import Path
+
+import sentry_sdk
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv(BASE_DIR / '.env')
+
+# Sentry configuration
+SENTRY_DSN = os.getenv('SENTRY_DSN')
+
+if SENTRY_DSN:
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        environment=os.getenv('SENTRY_ENVIRONMENT', 'development'),
+    )
+else:
+    logging.getLogger(__name__).warning(
+        "Sentry DSN is missing. Monitoring is disabled."
+    )
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
