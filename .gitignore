@@ -17,3 +17,6 @@ venv
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Collected static files
+staticfiles/
