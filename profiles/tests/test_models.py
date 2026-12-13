@@ -6,19 +6,19 @@ from django.db import IntegrityError
 from profiles.models import Profile
 
 
-def test_profile_string(profile):
+def test_profile_string_returns_username(profile):
     """Use the username as the profile label."""
     assert str(profile) == 'alex'
 
 
-def test_profile_user(profile, user):
+def test_profile_has_associated_user(profile, user):
     """Retrieve the linked user through the saved profile."""
     saved_profile = Profile.objects.get(pk=profile.pk)
 
     assert saved_profile.user == user
 
 
-def test_user_profile(user, profile):
+def test_user_can_access_profile(user, profile):
     """Retrieve the new profile through the reverse relation."""
     # Clear the cached relationship before reading it from the database.
     user.refresh_from_db()

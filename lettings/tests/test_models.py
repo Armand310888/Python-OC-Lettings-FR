@@ -7,12 +7,12 @@ from django.db import IntegrityError
 from lettings.models import Address, Letting
 
 
-def test_address_string(address):
+def test_address_string_contains_number_and_street(address):
     """Display the street number followed by the street name."""
     assert str(address) == '42 Main Street'
 
 
-def test_address_plural():
+def test_address_plural_is_addresses():
     """Use the correct English plural in Django admin."""
     assert Address._meta.verbose_name_plural == 'addresses'
 
@@ -44,12 +44,12 @@ def test_address_accepts_maximum_numbers(address):
     address.full_clean()
 
 
-def test_letting_string(letting):
+def test_letting_string_returns_title(letting):
     """Use the property title as the letting label."""
     assert str(letting) == 'California Holiday Home'
 
 
-def test_letting_address(letting, address):
+def test_letting_has_associated_address(letting, address):
     """Retrieve the same address through the saved letting."""
     saved_letting = Letting.objects.get(pk=letting.pk)
 
