@@ -1,16 +1,22 @@
-.. Orange County Lettings documentation master file, created by
-   sphinx-quickstart on Sat Dec 19 14:29:01 2026.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+Orange County Lettings
+======================
 
-Orange County Lettings documentation
-====================================
+Cette documentation explique comment utiliser, installer et maintenir le site
+de locations de vacances Orange County Lettings.
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
-
+Pour essayer la dernière version publiée, suivre le :doc:`demarrage` avec
+Docker Compose. Pour modifier le code, commencer par l’:doc:`installation`.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
+   :numbered:
+   :caption: Documentation
+
+   presentation
+   installation
+   demarrage
+   architecture
+   donnees
+   interfaces
+   utilisation
+   deploiement

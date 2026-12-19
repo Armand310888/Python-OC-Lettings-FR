@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="740" viewBox="0 0 800 740" font-family="Arial, sans-serif" font-size="19" fill="#152f48">
+  <title>Relations entre les modèles Django</title>
+  <rect width="800" height="740" fill="#fff"/>
+  <g transform="translate(12 12)">
+    <rect width="290" height="319" fill="#f3f7fa" stroke="#bccfda"/>
+    <rect width="290" height="72" fill="#173958"/>
+    <text x="16" y="29" fill="white" font-size="23" font-weight="bold">Address</text>
+    <text x="16" y="55" fill="white">lettings_address</text>
+    <text x="16" y="101">id</text>
+    <text x="236" y="101" fill="#184c94" font-weight="bold">PK</text>
+    <text x="16" y="134">number</text>
+    <text x="16" y="167">street</text>
+    <text x="16" y="200">city</text>
+    <text x="16" y="233">state</text>
+    <text x="16" y="266">zip_code</text>
+    <text x="16" y="299">country_iso_code</text>
+  </g>
+  <g transform="translate(498 12)">
+    <rect width="290" height="187" fill="#f3f7fa" stroke="#bccfda"/>
+    <rect width="290" height="72" fill="#006956"/>
+    <text x="16" y="29" fill="white" font-size="23" font-weight="bold">Letting</text>
+    <text x="16" y="55" fill="white">lettings_letting</text>
+    <text x="16" y="101">id</text>
+    <text x="236" y="101" fill="#184c94" font-weight="bold">PK</text>
+    <text x="16" y="134">address_id</text>
+    <text x="236" y="134" fill="#006956" font-weight="bold">FK</text>
+    <text x="16" y="167">title</text>
+  </g>
+  <g transform="translate(12 400)">
+    <rect width="290" height="253" fill="#f3f7fa" stroke="#bccfda"/>
+    <rect width="290" height="72" fill="#173958"/>
+    <text x="16" y="29" fill="white" font-size="23" font-weight="bold">User</text>
+    <text x="16" y="55" fill="white">auth_user</text>
+    <text x="16" y="101">id</text>
+    <text x="236" y="101" fill="#184c94" font-weight="bold">PK</text>
+    <text x="16" y="134">username</text>
+    <text x="16" y="167">first_name</text>
+    <text x="16" y="200">last_name</text>
+    <text x="16" y="233">email</text>
+  </g>
+  <g transform="translate(498 400)">
+    <rect width="290" height="187" fill="#f3f7fa" stroke="#bccfda"/>
+    <rect width="290" height="72" fill="#006956"/>
+    <text x="16" y="29" fill="white" font-size="23" font-weight="bold">Profile</text>
+    <text x="16" y="55" fill="white">profiles_profile</text>
+    <text x="16" y="101">id</text>
+    <text x="236" y="101" fill="#184c94" font-weight="bold">PK</text>
+    <text x="16" y="134">user_id</text>
+    <text x="236" y="134" fill="#006956" font-weight="bold">FK</text>
+    <text x="16" y="167">favorite_city</text>
+  </g>
+  <path d="M302 111h98v33h98" stroke="#466882" stroke-width="2" fill="none"/>
+  <text x="317" y="102">1</text>
+  <text x="442" y="135">0..1</text>
+  <path d="M302 499h98v33h98" stroke="#466882" stroke-width="2" fill="none"/>
+  <text x="317" y="490">1</text>
+  <text x="442" y="523">0..1</text>
+  <text x="12" y="712" fill="#184c94" font-weight="bold">PK · Clé primaire</text>
+  <text x="300" y="712" fill="#006956" font-weight="bold">FK · Clé étrangère unique</text>
+</svg>
