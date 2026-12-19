@@ -20,3 +20,6 @@ htmlcov/
 
 # Collected static files
 staticfiles/
+
+# Generated Sphinx documentation
+/doc/build/
