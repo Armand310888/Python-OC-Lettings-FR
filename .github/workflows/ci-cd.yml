@@ -48,3 +48,30 @@ jobs:
       # Check that code coverage exceeds 80% as configured in .coveragerc
       - name: Check code coverage
         run: coverage report
+
+  # Build and publish the Docker image
+  build:
+    # Run only after successful tests on the master branch
+    needs: test
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+
+    steps:
+      # Retrieve the repository code for the commit being built
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Authenticate with Docker Hub using GitHub Actions credentials
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Build the Docker image and tag it with the Git commit hash
+      - name: Build Docker image
+        run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }} .
+
+      # Push the versioned Docker image to Docker Hub
+      - name: Push Docker image
+        run: docker push ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
