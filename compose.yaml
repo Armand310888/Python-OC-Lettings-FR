@@ -1,0 +1,26 @@
+# Define the services composing the application
+services:
+  web:
+    # Always retrieve the latest published image from Docker Hub
+    image: armand310888/oc-lettings:latest
+    pull_policy: always
+
+    # Load environment variables from the local .env file
+    env_file:
+      - .env
+
+    # Override the development debug setting
+    environment:
+      DEBUG: "False"
+
+    # Map the host port to the container's Gunicorn port
+    ports:
+      - "8000:8000"
+
+    # Mount the persistent SQLite volume inside the container
+    volumes:
+      - oc-lettings-data:/app/data
+
+# Declare the named volume managed by Docker Compose
+volumes:
+  oc-lettings-data:
