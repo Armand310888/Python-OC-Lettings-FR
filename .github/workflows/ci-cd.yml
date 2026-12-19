@@ -67,11 +67,17 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      # Build the Docker image and tag it with the Git commit hash
+      # Build a single Docker image with two tags
+      # Commit SHA for traceability and latest for convenient local use
       - name: Build Docker image
-        run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }} .
+        run: |
+          docker build \
+            -t ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }} \
+            -t ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:latest \
+            .
 
-      # Push the versioned Docker image to Docker Hub
+      # Publish both tags to Docker Hub
       - name: Push Docker image
-        run: docker push ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
+        run: |
+          docker push ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
+          docker push ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:latest
