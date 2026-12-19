@@ -1,0 +1,50 @@
+# Define the workflow name displayed in GitHub Actions
+name: CI/CD
+
+# Run the workflow on every push to any branch
+on:
+  push:
+    branches:
+      - '**'
+
+# Define the jobs executed by the workflow
+jobs:
+  test:
+    # Run quality checks and tests on an Ubuntu virtual machine
+    runs-on: ubuntu-24.04
+
+    # Define environment variables for Django tests (sentry deactivated)
+    env:
+      SECRET_KEY: ci-test-only-key
+      SENTRY_DSN: ''
+
+    steps:
+      # Retrieve the repository code for the commit being tested
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Set up the same Python version as the development environment
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # Install project dependencies from requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # Check code quality using the project's Flake8 configuration
+      - name: Run Flake8
+        run: flake8
+
+      # Collect static files required by WhiteNoise during tests
+      - name: Collect static files
+        run: python manage.py collectstatic --noinput
+
+      # Run the test suite and measure code coverage
+      - name: Run tests
+        run: coverage run -m pytest
+
+      # Check that code coverage exceeds 80% as configured in .coveragerc
+      - name: Check code coverage
+        run: coverage report
