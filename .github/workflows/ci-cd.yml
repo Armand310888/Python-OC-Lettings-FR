@@ -81,3 +81,24 @@ jobs:
         run: |
           docker push ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
           docker push ${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:latest
+
+  # Deploy only after the Docker image has been successfully published
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Deploy Docker image to Render
+        env:
+          # Retrieve the secret deployment URL from GitHub Actions
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+
+          # Identify the Docker image associated with the current commit
+          IMAGE_URL: docker.io/${{ vars.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
+
+        # Trigger a Render deployment using the image tagged with the commit SHA
+        # Encode the image URL and fail the job if Render rejects the request
+        run: |
+          curl --fail --silent --show-error \
+            --get "$RENDER_DEPLOY_HOOK" \
+            --data-urlencode "imgURL=$IMAGE_URL"
