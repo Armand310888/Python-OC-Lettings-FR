@@ -6,16 +6,16 @@ Site web d'Orange County Lettings
 
 ### Prérequis
 
-- Compte GitHub avec accès en lecture à ce repository
-- Git CLI
-- SQLite3 CLI
+- Compte GitHub avec accès en lecture à ce dépôt
+- Git en ligne de commande
+- SQLite en ligne de commande
 - Interpréteur Python, version 3.6 ou supérieure
 
-Dans le reste de la documentation sur le développement local, il est supposé que la commande `python` de votre OS shell exécute l'interpréteur Python ci-dessus (à moins qu'un environnement virtuel ne soit activé).
+Dans le reste de la documentation sur le développement local, il est supposé que la commande `python` du terminal exécute l'interpréteur Python ci-dessus (à moins qu'un environnement virtuel ne soit activé).
 
 ### macOS / Linux
 
-#### Cloner le repository
+#### Cloner le dépôt
 
 - `cd /path/to/put/project/in`
 - `git clone https://github.com/OpenClassrooms-Student-Center/Python-OC-Lettings-FR.git`
@@ -37,39 +37,39 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
 - `pip install --requirement requirements.txt`
-- Copy `.env.example` to `.env` next to `manage.py` on first setup. Keep existing local values.
-- Generate a unique key with `python -c "import secrets; print(secrets.token_urlsafe(64))"` and paste it into `SECRET_KEY` in `.env`. Never commit this file.
-- For optional monitoring, see [Sentry monitoring](#sentry-monitoring). Leave `SENTRY_DSN` empty to run offline.
+- À la première installation, copier `.env.example` dans `.env` à côté de `manage.py`, sans écraser un fichier existant.
+- Générer une clé avec `python -c "import secrets; print(secrets.token_urlsafe(64))"` et la renseigner dans `SECRET_KEY` dans `.env`. Ne jamais versionner ce fichier.
+- Consulter la section [Surveillance avec Sentry](#surveillance-avec-sentry) ou laisser `SENTRY_DSN` vide pour désactiver la surveillance.
 - `python manage.py runserver`
 - Aller sur `http://localhost:8000` dans un navigateur.
 - Confirmer que le site fonctionne et qu'il est possible de naviguer (vous devriez voir plusieurs profils et locations).
 
-#### Sentry monitoring
+#### Surveillance avec Sentry
 
-The Sentry SDK is installed with the project dependencies.
+Le SDK Sentry est installé avec les dépendances du projet.
 
 ##### Configuration
 
-- Create an account on https://sentry.io and a Django project.
-- Set `SENTRY_DSN` to your project DSN in `.env`.
-- Set `SENTRY_ENVIRONMENT=development`.
+- Créer un compte sur [Sentry](https://sentry.io) et un projet Django.
+- Dans `.env`, renseigner le DSN du projet dans `SENTRY_DSN` et définir `SENTRY_ENVIRONMENT=development`.
 
-##### Access control
+##### Contrôle des accès
 
-- Restrict organization membership to authorized users.
-- Assign the project to a dedicated team.
-- Verify team membership and permissions.
-- Disable **Allow Shared Issues** under **Settings > Security & Privacy**.
+- Limiter l’accès à l’organisation aux utilisateurs autorisés.
+- Affecter le projet à une équipe dédiée et vérifier ses membres et leurs droits.
+- Dans **Settings → Security & Privacy**, désactiver **Allow Shared Issues**.
 
-##### Verification
+##### Vérification
 
-- Start or restart the Django server.
-- Open `/lettings/` and `/profiles/` and check Sentry Logs for INFO messages.
-- Open `/lettings/9999/` with a nonexistent ID and check Sentry Logs for a WARNING.
-- With `DEBUG=True` locally, open `/sentry-debug/` and check Sentry Issues
-  for a `ZeroDivisionError`.
+Démarrer ou redémarrer le serveur Django, puis effectuer les vérifications suivantes dans Sentry.
 
-#### Linting
+| Pages à ouvrir | Résultat attendu |
+|---|---|
+| `/lettings/` et `/profiles/` | Messages de niveau `INFO` dans **Logs** |
+| `/lettings/9999/` (identifiant inexistant) | Message de niveau `WARNING` dans **Logs** |
+| `/sentry-debug/` en local avec `DEBUG=True` | Exception `ZeroDivisionError` dans **Issues** |
+
+#### Analyse du code avec Flake8
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
@@ -79,12 +79,12 @@ The Sentry SDK is installed with the project dependencies.
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
-- `SENTRY_DSN="" pytest` (disable Sentry during tests)
+- `SENTRY_DSN="" pytest` (désactiver Sentry pendant les tests)
 
 #### Base de données
 
 - `cd /path/to/Python-OC-Lettings-FR`
-- Ouvrir une session shell `sqlite3`
+- Ouvrir une session `sqlite3`
 - Se connecter à la base de données `.open oc-lettings-site.sqlite3`
 - Afficher les tables dans la base de données `.tables`
 - Afficher les colonnes dans le tableau des profils, `pragma table_info(Python-OC-Lettings-FR_profile);`
@@ -92,14 +92,69 @@ The Sentry SDK is installed with the project dependencies.
   Python-OC-Lettings-FR_profile where favorite_city like 'B%';`
 - `.quit` pour quitter
 
-#### Panel d'administration
+#### Interface d'administration
 
 - Aller sur `http://localhost:8000/admin`
 - Connectez-vous avec l'utilisateur `admin`, mot de passe `Abc1234!`
 
 ### Windows
 
-Utilisation de PowerShell, comme ci-dessus sauf :
+Avec PowerShell, suivre les mêmes étapes en adaptant les commandes.
 
-- Pour activer l'environnement virtuel, `.\venv\Scripts\Activate.ps1` 
-- Remplacer `which <my-command>` par `(Get-Command <my-command>).Path`
+- Pour activer l'environnement virtuel, `.\venv\Scripts\Activate.ps1`
+- Remplacer `which <commande>` par `(Get-Command <commande>).Path`
+
+## Déploiement
+
+### Pipeline CI/CD
+
+Dans [GitHub Actions](.github/workflows/ci-cd.yml), chaque tâche doit réussir pour que la suivante démarre.
+
+| Tâche | Déclenchement | Action |
+|---|---|---|
+| `test` | Chaque envoi sur une branche | Exécuter Flake8 et pytest, puis vérifier que la couverture dépasse 80 % |
+| `build` | Envoi sur `master` | Publier l’image sur Docker Hub avec deux étiquettes, le SHA du commit et `latest` |
+| `deploy` | Envoi sur `master` | Demander à Render de déployer l’image correspondant au SHA du commit |
+
+### Configuration requise
+
+Utiliser un dépôt public Docker Hub nommé `oc-lettings`. Dans GitHub, renseigner les paramètres suivants sous **Settings → Secrets and variables → Actions**.
+
+| Nom | Type | Valeur |
+|---|---|---|
+| `DOCKERHUB_USERNAME` | Variable | Nom d’utilisateur Docker Hub |
+| `DOCKERHUB_TOKEN` | Secret | Jeton Docker Hub avec droits de lecture et d’écriture |
+| `RENDER_DEPLOY_HOOK` | Secret | URL de déploiement du service Render (**Deploy Hook**) |
+
+Sur Render, créer un service web à partir de l’image `docker.io/<DOCKERHUB_USERNAME>/oc-lettings:<commit-sha>` (**Existing Image**).
+Monter un disque persistant sur `/app/data` pour SQLite et définir **Health Check Path** sur `/`.
+Laisser GitHub Actions seul déclencher les déploiements automatiques.
+
+| Variable Render | Valeur |
+|---|---|
+| `SECRET_KEY` | Clé unique à générer pour la production |
+| `DEBUG` | `False` |
+| `USE_HTTPS` | `True` |
+| `ALLOWED_HOSTS` | `oc-lettings-y58n.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://oc-lettings-y58n.onrender.com` |
+| `DJANGO_SUPERUSER_PASSWORD` | Mot de passe initial du compte `admin`, propre à la production |
+| `SENTRY_DSN` | DSN du projet Sentry |
+| `SENTRY_ENVIRONMENT` | `production` |
+
+### Déployer une mise à jour
+
+1. Envoyer les modifications avec `git push origin master`.
+2. Vérifier les trois tâches dans GitHub Actions. Le succès de `deploy` confirme que Render a accepté la demande.
+3. Attendre le statut **Live** sur Render, puis vérifier le [site](https://oc-lettings-y58n.onrender.com/) et l’[administration](https://oc-lettings-y58n.onrender.com/admin/).
+
+### Exécution locale avec Docker Compose
+
+À la racine du dépôt, copier `.env.example` dans `.env` si nécessaire. Renseigner les valeurs locales de `SECRET_KEY` et `DJANGO_SUPERUSER_PASSWORD`.
+Exécuter `docker compose up` pour télécharger et démarrer la dernière image, puis ouvrir [localhost:8000](http://localhost:8000/).
+
+Le volume local conserve la base SQLite. Après l’initialisation, modifier `.env` ne change plus le mot de passe du compte `admin`.
+Pour le réinitialiser, exécuter cette commande dans un autre terminal pendant que le conteneur fonctionne.
+
+```bash
+docker compose exec web python manage.py changepassword admin
+```
