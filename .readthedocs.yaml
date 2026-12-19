@@ -1,0 +1,18 @@
+# Read the Docs configuration file version
+version: 2
+
+# Match the Python and Ubuntu versions used in CI
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+
+# Use the project's Sphinx configuration
+sphinx:
+  configuration: doc/source/conf.py
+
+# Autodoc imports Django views, so both sets of dependencies are required
+python:
+  install:
+    - requirements: requirements.txt
+    - requirements: doc/requirements.txt
